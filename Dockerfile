@@ -7,6 +7,8 @@ COPY .mvn/ .mvn/
 COPY mvnw pom.xml ./
 RUN ./mvnw dependency:go-offline -B
 
+RUN chmod +x mvnw
+RUN ./mvnw dependency:go-offline -B
 # Copy source code and build the executable JAR
 COPY src ./src
 RUN ./mvnw clean package -DskipTests
